@@ -27,6 +27,10 @@ public class menu {
         String opciones; //menu principal
         String opcionesProductos;
         int calificacion=0;
+
+        //Arrays
+        String[]tiendas={"Sephora","MagicStudio","Maybelline"};
+        String[][]ropa={{"Indie","Old Money","Baddie","Clean girl","Coquette","Street-wear"}};
         
 
         
@@ -48,7 +52,7 @@ public class menu {
             
             switch (opciones) {
                 case "1":
-
+                    salirSegundoMenu=false;
                     while (!salirSegundoMenu) {
                         System.out.println("\n   ----------------------\n");
                         System.out.println(ROSA+"Iniciando DollHouse...."+RESETEO);
@@ -65,31 +69,27 @@ public class menu {
                                 System.out.println(ROSA + "\n--- VALORACION DE COSMETICOS ---" + RESETEO);
                                 String tiendaActual = "";
                                 double sumaNotas = 0; // Para calcular la media al final si quieres
+                                int notasValidas = 0;
+                                int[] calificaciones = new int[tiendas.length];
 
-                                // El bucle dará 3 vueltas
-                                for (int i = 1; i <= 3; i++) {
-                                    
-                                    // Asignamos el nombre según la vuelta del bucle
-                                    if (i == 1) {
-                                        tiendaActual = "Sephora";
-                                    } else if (i == 2) {
-                                        tiendaActual = "MagicStudio";
-                                    } else {
-                                        tiendaActual = "Maybelline";
-                                    }
+                                // El bucle dará tantas vueltas como tiendas haya (0, 1, 2)
+                                for (int i = 0; i < tiendas.length; i++) {
+                                    tiendaActual = tiendas[i];
 
                                     System.out.print("\nCalifica del 1 al 5 la tienda " + ROSA_PASTEL + tiendaActual + RESETEO + ": ");
                                     String entrada = teclado.nextLine(); // Leemos como texto
 
                                     // Comprobamos si es exactamente un número del 1 al 5 en texto
                                     if (entrada.equals("1") || entrada.equals("2") || entrada.equals("3") || entrada.equals("4") || entrada.equals("5")) {
-                                        
+
                                         // Como ya sabemos seguro que es un número válido, lo convertimos a entero sin miedo
                                         calificacion = Integer.parseInt(entrada);
+                                        calificaciones[i] = calificacion;
                                         sumaNotas += calificacion;
+                                        notasValidas++;
 
                                         // Evaluamos la nota
-                                        if (calificacion <= 2) {   
+                                        if (calificacion <= 2) {
                                             System.out.println("-> La calidad de " + tiendaActual + " es muy mala.");
                                         } else if (calificacion == 3) {
                                             System.out.println("-> La calidad de " + tiendaActual + " es buena.");
@@ -99,54 +99,54 @@ public class menu {
 
                                     } else {
                                         // Si meten letras, decimales o números fuera de rango
+                                        calificaciones[i] = -1;
                                         System.out.println("-> Error: Debe ser un número entero del 1 al 5 (sin decimales ni palabras).");
                                     }
                                 }
 
-                                //Mostramos la nota media de las 3 tiendas
-                                double media = sumaNotas / 3.0;
+                                // Mostramos el resumen guardado en el array con estrellas en *
+                                System.out.println("\n--- RESUMEN DE NOTAS ---");
+                                for (int i = 0; i < tiendas.length; i++) {
+                                    if (calificaciones[i] != -1) {
+                                        System.out.print(tiendas[i] + ": ");
+                                        for (int j = 0; j < calificaciones[i]; j++) {
+                                            System.out.print("*");
+                                        }
+                                        System.out.println(" (" + calificaciones[i] + "/5)");
+                                    } else {
+                                        System.out.println(tiendas[i] + ": sin calificar");
+                                    }
+                                }
 
-                                System.out.printf("\n" + AMARILLO_BRILLANTE + "La valoración media de las tiendas es: %.2f estrellas\n\n" + RESETEO, media);
+                                // Mostramos la nota media de las tiendas válidas
+                                if (notasValidas > 0) {
+                                    double media = sumaNotas / notasValidas;
+                                    System.out.printf("\n" + AMARILLO_BRILLANTE + "La valoración media de las tiendas es: %.2f estrellas\n\n" + RESETEO, media);
+                                } else {
+                                    System.out.println("\nNo se introdujo ninguna calificación válida.");
+                                }
                                 break;
 
                             case "2":
                                 //Hacer aleatorios con estilos de ropa
                                 System.out.println("Veamos qué estilo de ropa te toca el día de hoy");
-                                System.out.println("(indie, old-money, baddie, clean girl, coquette, street-wear, dark academia)");
                                 System.out.println("   ----------------------");
 
-
-                                // Generamos un número aleatorio del 1 al 7
-                                int ropa = (int) (Math.random() * 7) + 1;
-                                String tipoRopa = "";
-
-                                // Usamos switch para asignar el estilo de manera más limpia y ordenada
-                                switch (ropa) {
-                                    case 1:
-                                        tipoRopa = "Indie";
-                                        break;
-                                    case 2:
-                                        tipoRopa = "Old Money";
-                                        break;
-                                    case 3:
-                                        tipoRopa = "Baddie";
-                                        break;
-                                    case 4:
-                                        tipoRopa = "Clean girl";
-                                        break;
-                                    case 5:
-                                        tipoRopa = "Coquette";
-                                        break;
-                                    case 6:
-                                        tipoRopa = "Street-wear";
-                                        break;
-                                    case 7:
-                                        tipoRopa = "Dark academia";
-                                        break;
-                                    default:
-                                        tipoRopa = "Estilo sorpresa";
-                                        break;
+                                for(int fila=0;fila<ropa.length;fila++){
+                                    for(int colum =0;colum<ropa[fila].length;colum++){
+                                        System.out.print("["+ropa[fila][colum]+"] ");
+                                    }
+                                    System.out.println();
                                 }
+
+                                System.out.println("   -------------------------------------");
+                                
+                                //Elegimos fila y columna de forma aleatoria del tablero
+                                int filaAleatoria =(int)(Math.random()*ropa.length);
+                                int columAleatoria=(int)(Math.random()*ropa[filaAleatoria].length);
+
+                                String estiloRopa=ropa[filaAleatoria][columAleatoria];
+                                String tipoRopa=estiloRopa.toUpperCase();
 
                                 // Imprimimos el resultado final
                                 System.out.println("¡Tu estilo para hoy es: "+ AMARILLO_BRILLANTE + tipoRopa+RESETEO + "!");
@@ -186,8 +186,13 @@ public class menu {
                     break;
                 
                 case "3":
-                    System.out.println("Hasta pronto");
-                    validacionEntrada=true; //Esto sirve para salir del programa
+                    System.out.print("¿Quieres salir? (s/n): ");
+                    String respuestaSalir = teclado.nextLine();
+
+                    if (respuestaSalir.equalsIgnoreCase("s")) {
+                        System.out.println("Hasta pronto");
+                        validacionEntrada = true; //Esto sirve para salir del programa
+                    }
                     break;
                 default:
                     //Sirve para repetir la petición de datos si es que no meten los números indicados
