@@ -164,9 +164,10 @@ public class menu {
                                 System.out.println("Veamos qué estilo de ropa te toca el día de hoy");
                                 System.out.println("   ----------------------");
 
-                                for (int fila = 0; fila < ropa.length; fila++) {
-                                    for (int colum = 0; colum < ropa[fila].length; colum++) {
-                                        System.out.print("[" + ropa[fila][colum] + "] ");
+                                //for-each ---> es necesario hacer un for each anidado == for anidado de filas y columnas
+                                for (String[] fila : ropa) {
+                                    for (String prenda : fila) {
+                                        System.out.print("[" + prenda + "] ");
                                     }
                                     System.out.println();
                                 }
