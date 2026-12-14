@@ -27,6 +27,13 @@ public class menu {
         String opciones; // menú principal
         String opcionesProductos;
         int calificacion = 0;
+        int filaAleatoria ;
+        int columAleatoria;
+        String estiloRopa;
+        String tipoRopa;
+        String descripcionHoy;
+        int combinacionAleatoria;
+        String outfitSugerido;
 
         // Nuevas variables tipo String para guardar estado y mensajes
         String ultimoEstiloRecomendado = "";
@@ -34,7 +41,7 @@ public class menu {
 
         // Arrays existentes
         String[] tiendas = {"Sephora", "MagicStudio", "Maybelline"};
-        String[][] ropa = {{"Indie", "Old Money", "Baddie", "Clean girl", "Coquette", "Street-wear"}};
+        String[][] ropa = {{"Indie", "Old Money", "Baddie"}, {"Clean girl", "Coquette", "Street-wear"}};
 
         // Nuevo array unidimensional tipo String (descripción de cada estilo)
         String[] descripcionesEstilos = {
@@ -167,16 +174,16 @@ public class menu {
                                 System.out.println("   -------------------------------------");
 
                                 // Elegimos fila y columna de forma aleatoria del tablero
-                                int filaAleatoria = (int) (Math.random() * ropa.length);
-                                int columAleatoria = (int) (Math.random() * ropa[filaAleatoria].length);
+                                filaAleatoria = (int) (Math.random() * ropa.length);
+                                columAleatoria = (int) (Math.random() * ropa[filaAleatoria].length);
 
-                                String estiloRopa = ropa[filaAleatoria][columAleatoria];
-                                String tipoRopa = estiloRopa.toUpperCase(); //clase String para que aparezca la palabra en mayúsculas
+                                estiloRopa = ropa[filaAleatoria][columAleatoria];
+                                tipoRopa = estiloRopa.toUpperCase(); //clase String para que aparezca la palabra en mayúsculas
                                 
-                                String descripcionHoy = descripcionesEstilos[columAleatoria];
+                                descripcionHoy = descripcionesEstilos[columAleatoria];
 
-                                int combinacionAleatoria = (int) (Math.random() * combinaciones[columAleatoria].length);
-                                String outfitSugerido = combinaciones[columAleatoria][combinacionAleatoria];
+                                combinacionAleatoria = (int) (Math.random() * combinaciones[columAleatoria].length);
+                                outfitSugerido = combinaciones[columAleatoria][combinacionAleatoria];
 
                                 // Guardamos el último estilo recomendado en la variable String
                                 ultimoEstiloRecomendado = estiloRopa + " (" + outfitSugerido + ")";
