@@ -131,7 +131,7 @@ public class menu {
 
                                     } else {
                                         // Si meten letras, decimales o números fuera de rango
-                                        calificaciones[i] = -1;
+                                        calificaciones[i] = 0;
                                         System.out.println("-> Error: Debe ser un número entero del 1 al 5 (sin decimales ni palabras).");
                                     }
                                 }
@@ -139,7 +139,7 @@ public class menu {
                                 // Mostramos el resumen guardado en el array con estrellas en *
                                 System.out.println("\n--- RESUMEN DE NOTAS ---");
                                 for (int i = 0; i < tiendas.length; i++) {
-                                    if (calificaciones[i] != -1) {
+                                    if (calificaciones[i] != 0) {
                                         System.out.print(tiendas[i] + ": ");
                                         for (int j = 0; j < calificaciones[i]; j++) {
                                             System.out.print("*");
@@ -190,7 +190,7 @@ public class menu {
                                 ultimoEstiloRecomendado = estiloRopa + " (" + outfitSugerido + ")";
 
                                 // Imprimimos el resultado final
-                                System.out.println("¡Tu estilo para hoy es: " + AMARILLO_BRILLANTE + tipoRopa + RESETEO + "!");
+                                System.out.println("¡Tu estilo para hoy es: " + AMARILLO_BRILLANTE + tipoRopa + RESETEO + " !");
                                 System.out.println("Descripción: " + ROSA_PASTEL + descripcionHoy + RESETEO);
                                 System.out.println("Idea de combinación: " + outfitSugerido);
                                 System.out.println();
